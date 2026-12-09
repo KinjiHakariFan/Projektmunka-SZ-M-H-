@@ -68,9 +68,22 @@
 
 .subject-grid {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 0.4rem;
+}
+
+.subject-category-title {
+  margin: 0 0 0.45rem;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.subject-category-options {
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 0.4rem;
 }
 
 .subject-tag {
@@ -79,6 +92,7 @@
   border: 1px solid #d1d5db;
   background-color: #f9fafb;
   color: #4b5563;
+  font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.15s ease;

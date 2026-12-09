@@ -1,9 +1,31 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthNavbar } from "./AuthNavbar";
 import "./style.css";
 
+const subjectGroups = [
+  {
+    name: "Reál tantárgyak",
+    subjects: ["Matematika", "Fizika", "Kémia", "Biológia", "Informatika"],
+  },
+  {
+    name: "Humán tantárgyak",
+    subjects: ["Magyar", "Történelem", "Angol", "Földrajz"],
+  },
+];
+
 export function Regisztracio() {
   const navigate = useNavigate();
+  const [strongSubjects, setStrongSubjects] = useState(["Matematika", "Angol"]);
+  const [supportSubjects, setSupportSubjects] = useState(["Történelem", "Fizika"]);
+
+  const toggleSubject = (subject, setSelectedSubjects) => {
+    setSelectedSubjects((currentSubjects) =>
+      currentSubjects.includes(subject)
+        ? currentSubjects.filter((currentSubject) => currentSubject !== subject)
+        : [...currentSubjects, subject]
+    );
+  };
 
   return (
     <>
@@ -59,25 +81,55 @@ export function Regisztracio() {
 
             <div className="form-group">
               <label>Tantárgyak, amikben erős vagy (szívesen segítesz)</label>
-              <div className="subject-grid">
-                <span className="subject-tag selected-strong">Matematika</span>
-                <span className="subject-tag">Magyar</span>
-                <span className="subject-tag">Történelem</span>
-                <span className="subject-tag selected-strong">Angol</span>
-                <span className="subject-tag">Fizika</span>
-                <span className="subject-tag">Informatika</span>
+              <div className="subject-grid" role="group" aria-label="Erős tantárgyak">
+                {subjectGroups.map((group) => (
+                  <div className="subject-category" key={group.name}>
+                    <h3 className="subject-category-title">{group.name}</h3>
+                    <div className="subject-category-options">
+                      {group.subjects.map((subject) => {
+                        const selected = strongSubjects.includes(subject);
+                        return (
+                          <button
+                            key={subject}
+                            type="button"
+                            className={`subject-tag${selected ? " selected-strong" : ""}`}
+                            aria-pressed={selected}
+                            onClick={() => toggleSubject(subject, setStrongSubjects)}
+                          >
+                            {subject}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="form-group">
               <label>Tantárgyak, amikben támogatásra van szükséged</label>
-              <div className="subject-grid">
-                <span className="subject-tag">Matematika</span>
-                <span className="subject-tag">Magyar</span>
-                <span className="subject-tag selected-weak">Történelem</span>
-                <span className="subject-tag">Angol</span>
-                <span className="subject-tag selected-weak">Fizika</span>
-                <span className="subject-tag">Informatika</span>
+              <div className="subject-grid" role="group" aria-label="Tantárgyak, amelyekben támogatásra van szükség">
+                {subjectGroups.map((group) => (
+                  <div className="subject-category" key={group.name}>
+                    <h3 className="subject-category-title">{group.name}</h3>
+                    <div className="subject-category-options">
+                      {group.subjects.map((subject) => {
+                        const selected = supportSubjects.includes(subject);
+                        return (
+                          <button
+                            key={subject}
+                            type="button"
+                            className={`subject-tag${selected ? " selected-weak" : ""}`}
+                            aria-pressed={selected}
+                            onClick={() => toggleSubject(subject, setSupportSubjects)}
+                          >
+                            {subject}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
