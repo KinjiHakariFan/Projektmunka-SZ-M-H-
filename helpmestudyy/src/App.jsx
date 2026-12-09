@@ -1,14 +1,11 @@
-import { useState } from 'react'
-import './App.css'
+import { Fooldal } from './contents/Fooldal';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      
+      <Fooldal />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
