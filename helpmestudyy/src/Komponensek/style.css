@@ -1,4 +1,4 @@
-.auth-container {
+﻿.auth-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -163,6 +163,13 @@
   flex: 1;
 }
 
+.nav-brand {
+  color: #111827;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
 .nav-link {
   background: none;
   border: none;
@@ -277,7 +284,8 @@
 :root[data-theme="dark"] .dropdown-item,
 :root[data-theme="dark"] .form-group label,
 :root[data-theme="dark"] .auth-header h2,
-:root[data-theme="dark"] .page-content h1 {
+:root[data-theme="dark"] .page-content h1,
+:root[data-theme="dark"] .nav-brand {
   color: #f9fafb;
 }
 
@@ -306,3 +314,4 @@
 :root[data-theme="dark"] .dropdown-divider {
   background: #4b5563;
 }
+

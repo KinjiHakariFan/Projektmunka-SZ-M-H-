@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Auth.css";
+import "./style.css";
 
 export function AuthNavbar({ variant = "public" }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,10 +24,7 @@ export function AuthNavbar({ variant = "public" }) {
       <div className="nav-spacer" />
       <div className="nav-center">
         {variant === "public" && (
-          <>
-            <button type="button" className="nav-link" onClick={() => goTo("/regisztracio")}>Regisztráció</button>
-            <button type="button" className="nav-link" onClick={() => goTo("/belepes")}>Bejelentkezés</button>
-          </>
+          <span className="nav-brand">HelpMeStudyy</span>
         )}
         {variant === "login" && (
           <button type="button" className="nav-link" onClick={() => goTo("/")}>Főoldal</button>

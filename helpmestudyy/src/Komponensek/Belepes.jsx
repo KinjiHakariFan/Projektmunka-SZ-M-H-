@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { AuthNavbar } from "./AuthNavbar";
-import "./Auth.css";
+import "./style.css";
 
 export function Belepes() {
   const navigate = useNavigate();
